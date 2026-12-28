@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Illusion Atlas — Interactive Optical Illusions Lab</title>
+  <meta name="description" content="Explore 8 classic optical illusions interactively with live sliders, Reveal Truth overlays, fullscreen gallery mode, and concise vision-science explanations.">
+  <meta name="theme-color" content="#07090e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%2307090e'/%3E%3Ccircle cx='18' cy='18' r='11' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23f5c15d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="gallery-bar">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#111827"/>
+        <circle cx="18" cy="18" r="11" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="18" cy="18" r="5" fill="#f5c15d"/>
+      </svg>
+      <div>
+        <h1>Illusion Atlas</h1>
+        <p class="subtitle">Interactive Perception Lab</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn" id="btn-truth" aria-pressed="false">Reveal Truth</button>
+      <button type="button" class="btn accent" id="btn-full">Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="museum">
+    <nav class="filters" aria-label="Illusion categories">
+      <button type="button" class="chip active" data-cat="all" aria-pressed="true">All (8)</button>
+      <button type="button" class="chip" data-cat="geometry" aria-pressed="false">Geometry</button>
+      <button type="button" class="chip" data-cat="motion" aria-pressed="false">Motion</button>
+      <button type="button" class="chip" data-cat="light" aria-pressed="false">Light &amp; Color</button>
+      <button type="button" class="chip" data-cat="depth" aria-pressed="false">Size &amp; Depth</button>
+    </nav>
+
+    <section class="deck" id="deck" role="tablist" aria-label="Choose an illusion"></section>
+
+    <section class="exhibit" id="exhibit">
+      <div class="exhibit-head">
+        <div>
+          <span class="cat-tag" id="ex-cat">Geometry</span>
+          <h2 id="ex-title">Müller-Lyer Lines</h2>
+        </div>
+        <div class="nav-pair">
+          <button type="button" class="btn" id="btn-prev" aria-label="Previous illusion">&larr;</button>
+          <button type="button" class="btn" id="btn-next" aria-label="Next illusion">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="stage" width="680" height="420" role="img" aria-label="Interactive optical illusion canvas"></canvas>
+      </div>
+
+      <div class="controls">
+        <label class="slider-box" id="ctrl-a-wrap">
+          <span class="s-head"><span id="ctrl-a-lbl">Parameter A</span><strong id="ctrl-a-val">50</strong></span>
+          <input type="range" id="ctrl-a" min="0" max="100" value="50">
+        </label>
+        <label class="slider-box" id="ctrl-b-wrap">
+          <span class="s-head"><span id="ctrl-b-lbl">Parameter B</span><strong id="ctrl-b-val">50</strong></span>
+          <input type="range" id="ctrl-b" min="0" max="100" value="50">
+        </label>
+      </div>
+
+      <div class="explain">
+        <p id="ex-prompt" class="prompt"></p>
+        <p id="ex-science" class="science"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Arrow keys switch exhibits &middot; Space toggles Reveal Truth &middot; Zero external dependencies.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
